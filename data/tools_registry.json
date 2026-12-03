@@ -1,0 +1,2557 @@
+{
+  "schema_version": "1.0.0",
+  "source_dataset": "BANKING77",
+  "total_tools": 77,
+  "out_of_scope_label": "out_of_scope",
+  "tools": [
+    {
+      "name": "payments_refund_not_showing_up",
+      "domain": "payments",
+      "original_intent": "Refund_not_showing_up",
+      "description": "Handle customer banking request related to 'refund not showing up' within the payments domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_activate_my_card",
+      "domain": "cards",
+      "original_intent": "activate_my_card",
+      "description": "Handle customer banking request related to 'activate my card' within the cards domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_age_limit",
+      "domain": "account",
+      "original_intent": "age_limit",
+      "description": "Handle customer banking request related to 'age limit' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_apple_pay_or_google_pay",
+      "domain": "cards",
+      "original_intent": "apple_pay_or_google_pay",
+      "description": "Handle customer banking request related to 'apple pay or google pay' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_atm_support",
+      "domain": "cash_atm",
+      "original_intent": "atm_support",
+      "description": "Handle customer banking request related to 'atm support' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_automatic_top_up",
+      "domain": "top_up",
+      "original_intent": "automatic_top_up",
+      "description": "Handle customer banking request related to 'automatic top up' within the top up domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_balance_not_updated_after_bank_transfer",
+      "domain": "transfers",
+      "original_intent": "balance_not_updated_after_bank_transfer",
+      "description": "Handle customer banking request related to 'balance not updated after bank transfer' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_balance_not_updated_after_cheque_or_cash_deposit",
+      "domain": "payments",
+      "original_intent": "balance_not_updated_after_cheque_or_cash_deposit",
+      "description": "Handle customer banking request related to 'balance not updated after cheque or cash deposit' within the payments domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_beneficiary_not_allowed",
+      "domain": "transfers",
+      "original_intent": "beneficiary_not_allowed",
+      "description": "Handle customer banking request related to 'beneficiary not allowed' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Beneficiary or recipient name."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_cancel_transfer",
+      "domain": "transfers",
+      "original_intent": "cancel_transfer",
+      "description": "Handle customer banking request related to 'cancel transfer' within the transfers domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Beneficiary or recipient name."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_about_to_expire",
+      "domain": "cards",
+      "original_intent": "card_about_to_expire",
+      "description": "Handle customer banking request related to 'card about to expire' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_acceptance",
+      "domain": "cards",
+      "original_intent": "card_acceptance",
+      "description": "Handle customer banking request related to 'card acceptance' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_arrival",
+      "domain": "cards",
+      "original_intent": "card_arrival",
+      "description": "Handle customer banking request related to 'card arrival' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "shipping_country": {
+            "type": "string",
+            "description": "ISO country code or destination country for card delivery."
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date when the card was ordered (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_delivery_estimate",
+      "domain": "cards",
+      "original_intent": "card_delivery_estimate",
+      "description": "Handle customer banking request related to 'card delivery estimate' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "shipping_country": {
+            "type": "string",
+            "description": "ISO country code or destination country for card delivery."
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date when the card was ordered (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_linking",
+      "domain": "cards",
+      "original_intent": "card_linking",
+      "description": "Handle customer banking request related to 'card linking' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_not_working",
+      "domain": "cards",
+      "original_intent": "card_not_working",
+      "description": "Handle customer banking request related to 'card not working' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_card_payment_fee_charged",
+      "domain": "payments",
+      "original_intent": "card_payment_fee_charged",
+      "description": "Handle customer banking request related to 'card payment fee charged' within the payments domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_payment_not_recognised",
+      "domain": "cards",
+      "original_intent": "card_payment_not_recognised",
+      "description": "Handle customer banking request related to 'card payment not recognised' within the cards domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Identifier of the card transaction."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant associated with the card transaction."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transaction amount."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_card_payment_wrong_exchange_rate",
+      "domain": "exchange",
+      "original_intent": "card_payment_wrong_exchange_rate",
+      "description": "Handle customer banking request related to 'card payment wrong exchange rate' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_card_swallowed",
+      "domain": "cards",
+      "original_intent": "card_swallowed",
+      "description": "Handle customer banking request related to 'card swallowed' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_cash_withdrawal_charge",
+      "domain": "cash_atm",
+      "original_intent": "cash_withdrawal_charge",
+      "description": "Handle customer banking request related to 'cash withdrawal charge' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_cash_withdrawal_not_recognised",
+      "domain": "cash_atm",
+      "original_intent": "cash_withdrawal_not_recognised",
+      "description": "Handle customer banking request related to 'cash withdrawal not recognised' within the cash atm domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_change_pin",
+      "domain": "cards",
+      "original_intent": "change_pin",
+      "description": "Handle customer banking request related to 'change pin' within the cards domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_compromised_card",
+      "domain": "cards",
+      "original_intent": "compromised_card",
+      "description": "Handle customer banking request related to 'compromised card' within the cards domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_contactless_not_working",
+      "domain": "cards",
+      "original_intent": "contactless_not_working",
+      "description": "Handle customer banking request related to 'contactless not working' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_country_support",
+      "domain": "account",
+      "original_intent": "country_support",
+      "description": "Handle customer banking request related to 'country support' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_declined_card_payment",
+      "domain": "cards",
+      "original_intent": "declined_card_payment",
+      "description": "Handle customer banking request related to 'declined card payment' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Identifier of the card transaction."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant associated with the card transaction."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transaction amount."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_declined_cash_withdrawal",
+      "domain": "cash_atm",
+      "original_intent": "declined_cash_withdrawal",
+      "description": "Handle customer banking request related to 'declined cash withdrawal' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_declined_transfer",
+      "domain": "transfers",
+      "original_intent": "declined_transfer",
+      "description": "Handle customer banking request related to 'declined transfer' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_direct_debit_payment_not_recognised",
+      "domain": "payments",
+      "original_intent": "direct_debit_payment_not_recognised",
+      "description": "Handle customer banking request related to 'direct debit payment not recognised' within the payments domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_disposable_card_limits",
+      "domain": "cards",
+      "original_intent": "disposable_card_limits",
+      "description": "Handle customer banking request related to 'disposable card limits' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_edit_personal_details",
+      "domain": "account",
+      "original_intent": "edit_personal_details",
+      "description": "Handle customer banking request related to 'edit personal details' within the account domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          },
+          "field_to_update": {
+            "type": "string",
+            "enum": [
+              "email",
+              "phone",
+              "address",
+              "legal_name"
+            ],
+            "description": "Profile field requested for modification."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_exchange_charge",
+      "domain": "exchange",
+      "original_intent": "exchange_charge",
+      "description": "Handle customer banking request related to 'exchange charge' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_exchange_rate",
+      "domain": "exchange",
+      "original_intent": "exchange_rate",
+      "description": "Handle customer banking request related to 'exchange rate' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_exchange_via_app",
+      "domain": "exchange",
+      "original_intent": "exchange_via_app",
+      "description": "Handle customer banking request related to 'exchange via app' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_extra_charge_on_statement",
+      "domain": "payments",
+      "original_intent": "extra_charge_on_statement",
+      "description": "Handle customer banking request related to 'extra charge on statement' within the payments domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_failed_transfer",
+      "domain": "transfers",
+      "original_intent": "failed_transfer",
+      "description": "Handle customer banking request related to 'failed transfer' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_fiat_currency_support",
+      "domain": "exchange",
+      "original_intent": "fiat_currency_support",
+      "description": "Handle customer banking request related to 'fiat currency support' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_get_disposable_virtual_card",
+      "domain": "cards",
+      "original_intent": "get_disposable_virtual_card",
+      "description": "Handle customer banking request related to 'get disposable virtual card' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_get_physical_card",
+      "domain": "cards",
+      "original_intent": "get_physical_card",
+      "description": "Handle customer banking request related to 'get physical card' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "shipping_country": {
+            "type": "string",
+            "description": "ISO country code or destination country for card delivery."
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date when the card was ordered (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_getting_spare_card",
+      "domain": "cards",
+      "original_intent": "getting_spare_card",
+      "description": "Handle customer banking request related to 'getting spare card' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_getting_virtual_card",
+      "domain": "cards",
+      "original_intent": "getting_virtual_card",
+      "description": "Handle customer banking request related to 'getting virtual card' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_lost_or_stolen_card",
+      "domain": "cards",
+      "original_intent": "lost_or_stolen_card",
+      "description": "Handle customer banking request related to 'lost or stolen card' within the cards domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_lost_or_stolen_phone",
+      "domain": "account",
+      "original_intent": "lost_or_stolen_phone",
+      "description": "Handle customer banking request related to 'lost or stolen phone' within the account domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_order_physical_card",
+      "domain": "cards",
+      "original_intent": "order_physical_card",
+      "description": "Handle customer banking request related to 'order physical card' within the cards domain.",
+      "risk_level": "medium",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "shipping_country": {
+            "type": "string",
+            "description": "ISO country code or destination country for card delivery."
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date when the card was ordered (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_passcode_forgotten",
+      "domain": "account",
+      "original_intent": "passcode_forgotten",
+      "description": "Handle customer banking request related to 'passcode forgotten' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_pending_card_payment",
+      "domain": "cards",
+      "original_intent": "pending_card_payment",
+      "description": "Handle customer banking request related to 'pending card payment' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Identifier of the card transaction."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant associated with the card transaction."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transaction amount."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_pending_cash_withdrawal",
+      "domain": "cash_atm",
+      "original_intent": "pending_cash_withdrawal",
+      "description": "Handle customer banking request related to 'pending cash withdrawal' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_pending_top_up",
+      "domain": "top_up",
+      "original_intent": "pending_top_up",
+      "description": "Handle customer banking request related to 'pending top up' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_pending_transfer",
+      "domain": "transfers",
+      "original_intent": "pending_transfer",
+      "description": "Handle customer banking request related to 'pending transfer' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_pin_blocked",
+      "domain": "cards",
+      "original_intent": "pin_blocked",
+      "description": "Handle customer banking request related to 'pin blocked' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_receiving_money",
+      "domain": "transfers",
+      "original_intent": "receiving_money",
+      "description": "Handle customer banking request related to 'receiving money' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_request_refund",
+      "domain": "payments",
+      "original_intent": "request_refund",
+      "description": "Handle customer banking request related to 'request refund' within the payments domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_reverted_card_payment",
+      "domain": "cards",
+      "original_intent": "reverted_card_payment?",
+      "description": "Handle customer banking request related to 'reverted card payment' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Identifier of the card transaction."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant associated with the card transaction."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transaction amount."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exchange_supported_cards_and_currencies",
+      "domain": "exchange",
+      "original_intent": "supported_cards_and_currencies",
+      "description": "Handle customer banking request related to 'supported cards and currencies' within the exchange domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "source_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Source 3-letter ISO currency code."
+          },
+          "target_currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Target 3-letter ISO currency code."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Amount to convert or inspect."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_terminate_account",
+      "domain": "account",
+      "original_intent": "terminate_account",
+      "description": "Handle customer banking request related to 'terminate account' within the account domain.",
+      "risk_level": "high",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_by_bank_transfer_charge",
+      "domain": "top_up",
+      "original_intent": "top_up_by_bank_transfer_charge",
+      "description": "Handle customer banking request related to 'top up by bank transfer charge' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_by_card_charge",
+      "domain": "top_up",
+      "original_intent": "top_up_by_card_charge",
+      "description": "Handle customer banking request related to 'top up by card charge' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_by_cash_or_cheque",
+      "domain": "top_up",
+      "original_intent": "top_up_by_cash_or_cheque",
+      "description": "Handle customer banking request related to 'top up by cash or cheque' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_failed",
+      "domain": "top_up",
+      "original_intent": "top_up_failed",
+      "description": "Handle customer banking request related to 'top up failed' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_limits",
+      "domain": "top_up",
+      "original_intent": "top_up_limits",
+      "description": "Handle customer banking request related to 'top up limits' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_top_up_reverted",
+      "domain": "top_up",
+      "original_intent": "top_up_reverted",
+      "description": "Handle customer banking request related to 'top up reverted' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_topping_up_by_card",
+      "domain": "cards",
+      "original_intent": "topping_up_by_card",
+      "description": "Handle customer banking request related to 'topping up by card' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "payments_transaction_charged_twice",
+      "domain": "payments",
+      "original_intent": "transaction_charged_twice",
+      "description": "Handle customer banking request related to 'transaction charged twice' within the payments domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Payment or transaction reference ID."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Payment or refund amount."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief description of the billing or refund issue."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_transfer_fee_charged",
+      "domain": "transfers",
+      "original_intent": "transfer_fee_charged",
+      "description": "Handle customer banking request related to 'transfer fee charged' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_transfer_into_account",
+      "domain": "transfers",
+      "original_intent": "transfer_into_account",
+      "description": "Handle customer banking request related to 'transfer into account' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Beneficiary or recipient name."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_transfer_not_received_by_recipient",
+      "domain": "transfers",
+      "original_intent": "transfer_not_received_by_recipient",
+      "description": "Handle customer banking request related to 'transfer not received by recipient' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transfers_transfer_timing",
+      "domain": "transfers",
+      "original_intent": "transfer_timing",
+      "description": "Handle customer banking request related to 'transfer timing' within the transfers domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "transfer_id": {
+            "type": "string",
+            "description": "Reference ID of the bank transfer, if available."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Transfer amount."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code (e.g., USD, EUR, GBP)."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_unable_to_verify_identity",
+      "domain": "account",
+      "original_intent": "unable_to_verify_identity",
+      "description": "Handle customer banking request related to 'unable to verify identity' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "passport",
+              "national_id",
+              "drivers_license",
+              "proof_of_address"
+            ],
+            "description": "Verification document type."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_verify_my_identity",
+      "domain": "account",
+      "original_intent": "verify_my_identity",
+      "description": "Handle customer banking request related to 'verify my identity' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "passport",
+              "national_id",
+              "drivers_license",
+              "proof_of_address"
+            ],
+            "description": "Verification document type."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_verify_source_of_funds",
+      "domain": "account",
+      "original_intent": "verify_source_of_funds",
+      "description": "Handle customer banking request related to 'verify source of funds' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "passport",
+              "national_id",
+              "drivers_license",
+              "proof_of_address"
+            ],
+            "description": "Verification document type."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_up_verify_top_up",
+      "domain": "top_up",
+      "original_intent": "verify_top_up",
+      "description": "Handle customer banking request related to 'verify top up' within the top up domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Top-up amount."
+          },
+          "funding_source": {
+            "type": "string",
+            "enum": [
+              "debit_card",
+              "credit_card",
+              "bank_transfer",
+              "apple_pay",
+              "google_pay"
+            ],
+            "description": "Payment source used for the top-up."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_virtual_card_not_working",
+      "domain": "cards",
+      "original_intent": "virtual_card_not_working",
+      "description": "Handle customer banking request related to 'virtual card not working' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cards_visa_or_mastercard",
+      "domain": "cards",
+      "original_intent": "visa_or_mastercard",
+      "description": "Handle customer banking request related to 'visa or mastercard' within the cards domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "card_last4": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$",
+            "description": "Last 4 digits of the affected card, if known."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_why_verify_identity",
+      "domain": "account",
+      "original_intent": "why_verify_identity",
+      "description": "Handle customer banking request related to 'why verify identity' within the account domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Customer account identifier, if provided."
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "passport",
+              "national_id",
+              "drivers_license",
+              "proof_of_address"
+            ],
+            "description": "Verification document type."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_wrong_amount_of_cash_received",
+      "domain": "cash_atm",
+      "original_intent": "wrong_amount_of_cash_received",
+      "description": "Handle customer banking request related to 'wrong amount of cash received' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cash_atm_wrong_exchange_rate_for_cash_withdrawal",
+      "domain": "cash_atm",
+      "original_intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "description": "Handle customer banking request related to 'wrong exchange rate for cash withdrawal' within the cash atm domain.",
+      "risk_level": "low",
+      "requires_confirmation": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "description": "Original customer request text for audit logging."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Withdrawal amount requested at the ATM."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "3-letter ISO currency code."
+          },
+          "atm_location": {
+            "type": "string",
+            "description": "City or ATM operator location."
+          }
+        },
+        "required": [
+          "user_query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
