@@ -1,0 +1,29 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+
+# Generated dataset splits & benchmark outputs
+data/*.jsonl
+benchmarks/results/
+
+# Model weights & checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+adapters/
+checkpoints/
+
+# Notebooks & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
